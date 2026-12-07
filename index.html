@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<!-- ============================================================
+  KIMURA. — Portfolio นักวาดการ์ตูน
+  ============================================================
+  โครงไฟล์นี้:
+    1. HEADER  — Navbar (เมนูบน)
+    2. HOME     — Hero + Stats + ผลงานเด่น + บริการ + CTA
+    3. WORKS    — ผลงานทั้งหมด + ฟิลเตอร์ + Lightbox
+    4. PROFILE  — โปรไฟล์ + สกิล + ประสบการณ์
+    5. LIGHTBOX — กล่องดูรูปใหญ่
+
+  วิธีแก้เร็ว:
+    - เปลี่ยนข้อความ / ราคา → แก้ในไฟล์นี้ตรงส่วนนั้นเลย
+    - เปลี่ยนสี / ฟอนต์ / ขนาด → แก้ใน style.css ตรง :root
+    - เปลี่ยนแอนิเมชัน / ความเร็ว → แก้ใน script.js ตรง CONFIG
+============================================================ -->
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KMR - Portfolio นักวาดการ์ตูน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==========================================================
+  1. HEADER / NAVBAR
+  - ปุ่มทุกปุ่มใช้ data-page="ชื่อหน้า" เพื่อสลับหน้า
+  - อย่าลบ id="navIndicator" / id="hamburger" / id="mobileMenu"
+========================================================== -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <button type="button" class="logo" data-page="home" aria-label="กลับหน้าแรก">
+      KIMURA<span>.</span><small>ILLUSTRATOR</small>
+    </button>
+
+    <!-- เมนู Desktop -->
+    <nav id="mainNav" aria-label="เมนูหลัก">
+      <button type="button" data-page="home" class="nav-btn active">Home</button>
+      <button type="button" data-page="works" class="nav-btn">ผลงาน</button>
+      <button type="button" data-page="profile" class="nav-btn">โปรไฟล์</button>
+      <span id="navIndicator"></span>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="btn-red small nav-cta" data-page="works">ดูผลงาน <span aria-hidden="true">→</span></button>
+      <button type="button" class="hamburger" id="hamburger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- เมนู Mobile -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button type="button" data-page="home" class="nav-btn mobile-nav-btn active"><span class="m-icon">🏠</span><span><b>Home</b><small>หน้าแรก</small></span><i>→</i></button>
+    <button type="button" data-page="works" class="nav-btn mobile-nav-btn"><span class="m-icon">🎨</span><span><b>ผลงาน</b><small>Portfolio ทั้งหมด</small></span><i>→</i></button>
+    <button type="button" data-page="profile" class="nav-btn mobile-nav-btn"><span class="m-icon">👤</span><span><b>โปรไฟล์</b><small>เกี่ยวกับ KIMURA</small></span><i>→</i></button>
+    <div class="mobile-menu-foot">
+      <button type="button" class="btn-red full" data-page="works">ดูผลงานทั้งหมด →</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================================================
+    2. HOME
+  ======================================================= -->
+  <section id="page-home" class="page active">
+
+    <!-- 2.1 Hero -->
+    <div class="hero">
+      <div class="hero-text">
+        <span class="badge"><span class="dot"></span> Portfolio • ผลงานทั้งหมด</span>
+        <h1>วาดโลกของคุณ<br>ให้มีชีวิต</h1>
+        <p>รับวาดการ์ตูน อนิเมะ มังงะ และออกแบบตัวละครตามสไตล์ที่คุณชอบ</p>
+        <div class="hero-btns">
+          <button type="button" class="btn-red" data-page="works">ดูผลงานทั้งหมด</button>
+          <button type="button" class="btn-white" data-page="profile">ดูโปรไฟล์</button>
+        </div>
+        <!-- แก้แท็กตรงนี้ -->
+        <div class="tags"><span>Anime</span><span>Chibi</span><span>Manga</span><span>Fantasy</span><span>Cyberpunk</span><span>Mascot</span></div>
+      </div>
+      <!-- Hero Flip — ด้านหน้า = รูปปก, ด้านหลัง = ข้อมูลจ้างงาน -->
+      <div class="hero-img hero-flip" id="heroFlip" tabindex="0" aria-label="พลิกดูด้านหลังภาพปก" aria-pressed="false">
+        <div class="hero-flip-inner">
+          <div class="hero-flip-front">
+            <div class="hero-slides">
+              <img src="images/hero.jpg" class="hero-slide active" alt="ผลงานตัวอย่าง 1">
+              <img src="images/work1.jpg" class="hero-slide" alt="ผลงานตัวอย่าง 2">
+              <img src="images/work3.jpg" class="hero-slide" alt="ผลงานตัวอย่าง 3">
+              <img src="images/work4.jpg" class="hero-slide" alt="ผลงานตัวอย่าง 4">
+            </div>
+            <span class="hero-flip-hint hint-hover">เอาเมาส์วางเพื่อพลิก</span>
+            <span class="hero-flip-hint hint-touch">แตะเพื่อพลิก</span>
+          </div>
+          <div class="hero-flip-back">
+            <span class="eyebrow">PORTFOLIO • KIMURA</span>
+            <h3>วาดโลกของคุณ<br>ให้มีชีวิต</h3>
+            <p>รวมงานอนิเมะ ชิบิ มังงะ แฟนตาซี และออกแบบตัวละคร</p>
+            <div class="hero-flip-mini">
+              <img loading="lazy" src="images/work2.jpg" alt="Chibi Party">
+              <img loading="lazy" src="images/work5.jpg" alt="WHAM!!">
+              <img loading="lazy" src="images/work6.jpg" alt="Little Artist">
+            </div>
+            <div class="hero-flip-btns">
+              <button type="button" class="btn-red" data-page="works">ดูผลงานทั้งหมด</button>
+              <button type="button" class="btn-white" data-page="profile">ดูโปรไฟล์</button>
+            </div>
+            <span class="hero-flip-back-hint">แตะอีกครั้งเพื่อกลับด้านหน้า</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.2 Stats — ลบออกตามที่ขอ (หน้า Home เท่านั้น) -->
+
+    <!-- 2.2.1 สถานะรับงาน + ติดต่อ -->
+    <div class="cta" style="margin-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left;">
+      <div>
+        <span class="badge"><span class="dot"></span> เปิดรับงาน • คิวว่างเดือนนี้</span>
+        <h2 style="margin: 12px 0 4px;">พร้อมรับงานวาดแล้ว</h2>
+        <p class="muted" style="margin: 0;">ทักมาคุยบรีฟก่อนได้ ยังไม่ต้องคอนเฟิร์ม</p>
+      </div>
+      <button type="button" class="btn-red" data-page="profile" style="white-space: nowrap;">ทักมาจ้างงาน →</button>
+    </div>
+
+    <!-- 2.3 ผลงานเด่น + Animation
+      - เพิ่ม/ลบการ์ด: ก๊อป <figure class="featured-card"> ทั้งก้อน
+      - เปลี่ยนรูป: แก้ src + alt + ชื่อใน <b> + หมวดใน <span> -->
+    <div class="featured-head">
+      <div>
+        <span class="eyebrow">FEATURED</span>
+        <h2 class="section-title no-margin-top">ผลงานเด่น <span class="featured-spark">✦</span></h2>
+        <p class="muted">งานที่คนชอบมากที่สุด • เอาเมาส์ไปวาง หรือกดเพื่อดูผลงานทั้งหมด</p>
+      </div>
+      <button type="button" class="btn-white featured-all" data-page="works">ดูทั้งหมด →</button>
+    </div>
+
+    <div class="featured-grid" id="featuredGrid">
+      <figure class="featured-card reveal" data-featured="0" tabindex="0" role="button" aria-label="ดูผลงาน Melody in Spring">
+        <div class="featured-img">
+          <img src="images/work1.jpg" alt="Melody in Spring">
+          <span class="featured-badge">★ No.1</span><span class="featured-num">01</span><span class="featured-shine"></span>
+        </div>
+        <figcaption><div><b>Melody in Spring</b><span>ตัวละคร • สีพาสเทล</span></div><i>→</i></figcaption>
+      </figure>
+
+      <figure class="featured-card reveal" data-featured="1" tabindex="0" role="button" aria-label="ดูผลงาน Forest Mage">
+        <div class="featured-img">
+          <img src="images/work3.jpg" alt="Forest Mage">
+          <span class="featured-badge">★ No.2</span><span class="featured-num">02</span><span class="featured-shine"></span>
+        </div>
+        <figcaption><div><b>Forest Mage</b><span>แฟนตาซี • ภาพประกอบ</span></div><i>→</i></figcaption>
+      </figure>
+
+      <figure class="featured-card reveal" data-featured="2" tabindex="0" role="button" aria-label="ดูผลงาน Neon Rain">
+        <div class="featured-img">
+          <img src="images/work4.jpg" alt="Neon Rain">
+          <span class="featured-badge">★ No.3</span><span class="featured-num">03</span><span class="featured-shine"></span>
+        </div>
+        <figcaption><div><b>Neon Rain</b><span>ไซเบอร์พังก์ • แสงนีออน</span></div><i>→</i></figcaption>
+      </figure>
+    </div>
+
+    <!-- จุดบอกใบที่กำลัง Spotlight — จำนวนต้องเท่ากับจำนวนการ์ด -->
+    <div class="featured-dots" id="featuredDots" aria-hidden="true">
+      <button type="button" class="f-dot active" data-dot="0"></button>
+      <button type="button" class="f-dot" data-dot="1"></button>
+      <button type="button" class="f-dot" data-dot="2"></button>
+    </div>
+
+    <!-- 2.4 บริการ — ลบออกตามที่ขอ (หน้า Home เท่านั้น) -->
+
+    <!-- 2.5 ขั้นตอนการจ้างงาน -->
+    <h2 class="section-title">ขั้นตอนการจ้างงาน</h2>
+    <p class="muted" style="margin-top: -8px;">ง่ายๆ 3 ขั้น ทักมาคุยก่อนได้เลย</p>
+    <div class="grid">
+      <div class="card"><h3>1. ทักมาพร้อมเรฟ</h3><p>ส่งภาพตัวอย่าง / สไตล์ที่ชอบ + รายละเอียดงานที่อยากได้</p></div>
+      <div class="card"><h3>2. คุยบรีฟ + คอนเฟิร์มคิว</h3><p>สรุปสไตล์ ขนาด ระยะเวลา แล้วคอนเฟิร์มก่อนเริ่มวาด</p></div>
+      <div class="card"><h3>3. เริ่มวาด + ส่งงาน</h3><p>อัปเดตความคืบหน้า แก้ตามที่ตกลง แล้วส่งไฟล์งาน</p></div>
+    </div>
+
+    <div class="cta">
+      <h2>ชอบงานสไตล์ไหน? ดูผลงานทั้งหมดกัน</h2>
+      <button type="button" class="btn-red" data-page="works">ดูผลงานทั้งหมด →</button>
+    </div>
+  </section>
+
+  <!-- ======================================================
+    3. WORKS
+    - เพิ่มงาน: ก๊อป <figure class="work"> ทั้งก้อน
+    - data-cat ต้องตรงกับ data-filter ของปุ่มฟิลเตอร์
+  ======================================================= -->
+  <section id="page-works" class="page">
+    <div class="works-head">
+      <div>
+        <span class="eyebrow">PORTFOLIO</span>
+        <h1>ผลงาน</h1>
+        <p class="muted">รวมงานวาดการ์ตูนทั้งหมด คลิกที่รูปเพื่อดูขนาดใหญ่</p>
+      </div>
+      <div class="works-count"><strong>6</strong><span>ชิ้นงาน</span></div>
+    </div>
+
+    <div class="filters filters-new">
+      <button type="button" class="filter-btn active" data-filter="all">ทั้งหมด</button>
+      <button type="button" class="filter-btn" data-filter="character">Character</button>
+      <button type="button" class="filter-btn" data-filter="chibi">Chibi</button>
+      <button type="button" class="filter-btn" data-filter="fantasy">Fantasy</button>
+      <button type="button" class="filter-btn" data-filter="cyberpunk">Cyberpunk</button>
+      <button type="button" class="filter-btn" data-filter="manga">Manga</button>
+      <button type="button" class="filter-btn" data-filter="mascot">Mascot</button>
+    </div>
+
+    <div class="grid works-grid" id="workGrid">
+      <figure class="work work-card" data-cat="character">
+        <div class="work-img"><img loading="lazy" src="images/work1.jpg" alt="Melody in Spring"><span class="work-badge">Character</span></div>
+        <figcaption><div><b>Melody in Spring</b><span>ตัวละคร • สีพาสเทล</span></div><i>→</i></figcaption>
+      </figure>
+      <figure class="work work-card" data-cat="chibi">
+        <div class="work-img"><img loading="lazy" src="images/work2.jpg" alt="Chibi Party"><span class="work-badge">Chibi</span></div>
+        <figcaption><div><b>Chibi Party</b><span>จิบิ • สติกเกอร์</span></div><i>→</i></figcaption>
+      </figure>
+      <figure class="work work-card" data-cat="fantasy">
+        <div class="work-img"><img loading="lazy" src="images/work3.jpg" alt="Forest Mage"><span class="work-badge">Fantasy</span></div>
+        <figcaption><div><b>Forest Mage</b><span>แฟนตาซี • ภาพประกอบ</span></div><i>→</i></figcaption>
+      </figure>
+      <figure class="work work-card" data-cat="cyberpunk">
+        <div class="work-img"><img loading="lazy" src="images/work4.jpg" alt="Neon Rain"><span class="work-badge">Cyberpunk</span></div>
+        <figcaption><div><b>Neon Rain</b><span>ไซเบอร์พังก์ • แสงนีออน</span></div><i>→</i></figcaption>
+      </figure>
+      <figure class="work work-card" data-cat="manga">
+        <div class="work-img"><img loading="lazy" src="images/work5.jpg" alt="WHAM!!"><span class="work-badge">Manga</span></div>
+        <figcaption><div><b>WHAM!!</b><span>มังงะ • หน้าเปิด</span></div><i>→</i></figcaption>
+      </figure>
+      <figure class="work work-card" data-cat="mascot">
+        <div class="work-img"><img loading="lazy" src="images/work6.jpg" alt="Little Artist"><span class="work-badge">Mascot</span></div>
+        <figcaption><div><b>Little Artist</b><span>มาสคอต • แบรนด์</span></div><i>→</i></figcaption>
+      </figure>
+    </div>
+
+    <div class="works-cta">
+      <p>ชอบสไตล์ไหนเป็นพิเศษ? ดูรายละเอียดเพิ่มเติมในโปรไฟล์ได้เลย</p>
+      <button type="button" class="btn-red" data-page="profile">ดูโปรไฟล์ →</button>
+    </div>
+  </section>
+
+  <!-- ======================================================
+    4. PROFILE
+    - แก้รูป: src="images/profile.jpg"
+    - แก้สกิล: เปลี่ยนตัวเลขใน style="width:95%" + <b>95%</b>
+  ======================================================= -->
+  <section id="page-profile" class="page">
+    <div class="profile-layout">
+
+      <aside class="profile-card">
+        <img src="images/profile.png" alt="โปรไฟล์" class="avatar avatar-large">
+        <h1>KIMURA</h1>
+        <p class="role">นักวาดการ์ตูน &amp; นักออกแบบตัวละคร</p>
+        <p class="profile-bio">ชอบวาดแนวอนิเมะ สีพาสเทล เน้นอารมณ์และคาแรกเตอร์ของตัวละคร</p>
+        <div class="socials socials-links">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="X">X</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+        </div>
+        <div class="profile-meta">
+          <div><strong>120+</strong><span>ผลงาน</span></div>
+          <div><strong>5 ปี</strong><span>ประสบการณ์</span></div>
+          <div><strong>4.9 ★</strong><span>รีวิว</span></div>
+        </div>
+      </aside>
+
+      <div class="profile-main">
+        <div class="profile-block">
+          <h2 class="section-title no-margin-top">เกี่ยวกับ</h2>
+          <p class="muted">วาดตัวละครให้มีชีวิต ไม่ใช่แค่หน้าตาสวย แต่ต้องรู้สึกได้ว่าเป็นใคร นิสัยแบบไหน ชอบวาดงานที่เล่าเรื่องได้ในภาพเดียว</p>
+          <div class="tags"><span>Anime</span><span>Pastel</span><span>Character Design</span><span>VTuber</span><span>Illustration</span></div>
+        </div>
+
+        <div class="profile-block">
+          <h2 class="section-title">สกิล</h2>
+          <div class="skill"><span>Character Design</span><div class="bar"><i style="width:95%"></i></div><b>95%</b></div>
+          <div class="skill"><span>Illustration</span><div class="bar"><i style="width:90%"></i></div><b>90%</b></div>
+          <div class="skill"><span>Chibi</span><div class="bar"><i style="width:92%"></i></div><b>92%</b></div>
+          <div class="skill"><span>Manga / Comic</span><div class="bar"><i style="width:85%"></i></div><b>85%</b></div>
+        </div>
+
+        <div class="profile-block">
+          <h2 class="section-title">ประสบการณ์</h2>
+          <ul class="timeline timeline-new">
+            <li><span class="timeline-dot"></span><div><b>2021</b><p>เริ่มวาดลงโซเชียล</p></div></li>
+            <li><span class="timeline-dot"></span><div><b>2022</b><p>รับงานวาดครั้งแรก</p></div></li>
+            <li><span class="timeline-dot"></span><div><b>2024</b><p>ออกแบบตัวละครให้เกมอินดี้</p></div></li>
+            <li><span class="timeline-dot"></span><div><b>2026</b><p>เปิดรับงานเต็มตัว</p></div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+</main>
+
+<!-- ==========================================================
+  5. LIGHTBOX — อย่าลบ id พวกนี้ JS ต้องใช้
+========================================================== -->
+<div id="lightbox" class="lightbox hidden">
+  <button type="button" id="closeLightbox">✕</button>
+  <button type="button" id="prevImg">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <button type="button" id="nextImg">›</button>
+  <p id="lightboxCaption"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

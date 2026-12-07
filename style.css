@@ -1,0 +1,404 @@
+﻿/* ============================================================
+  KIMURA. — style.css
+  ============================================================
+  วิธีแก้เร็ว:
+    - เปลี่ยนสีทั้งเว็บ → แก้ตรง :root ข้างล่างที่เดียว
+    - เปลี่ยนขนาดตัวอักษร / ช่องว่าง → แก้ตรง :root เช่นกัน
+    - หาส่วนที่ต้องการแก้ → Ctrl+F ชื่อหัวข้อ เช่น "FEATURED"
+
+  สารบัญ:
+    0. ตัวแปร (Variables)
+    1. พื้นฐาน (Reset / Base / Utilities)
+    2. ปุ่ม (Buttons)
+    3. Navbar
+    4. Home — Hero / Stats / Services
+    5. Featured — ผลงานเด่น + Animation
+    6. Works
+    7. Profile
+    8. Lightbox
+    9. Responsive
+============================================================ */
+
+/* ---------- 0. ตัวแปร — แก้สี / ขนาดตรงนี้ที่เดียว ---------- */
+:root{
+  --red: #E60023;
+  --red-dark: #C8001E;
+  --red-soft: #FFECEC;
+  --red-soft-2: #FFFAFA;
+  --ink: #111;
+  --muted: #525252;
+  --muted-2: #999;
+  --border: #E5E5E5;
+  --border-2: #F0F0F0;
+  --bg-soft: #FAFAFA;
+  --bg-gray: #F2F2F2;
+  --white: #fff;
+  --radius: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow: 0 12px 30px rgba(0,0,0,.08);
+  --shadow-lg: 0 20px 40px rgba(0,0,0,.12);
+  --page-width: 1440px;
+  --nav-width: 1440px;
+  --font: sans-serif;
+}
+
+/* ---------- 1. พื้นฐาน ---------- */
+*{ box-sizing: border-box; }
+body{ margin: 0; background: var(--white); color: var(--ink); font-family: var(--font); line-height: 1.6; }
+img{ max-width: 100%; display: block; }
+h1{ font-size: 44px; line-height: 1.1; margin: 16px 0; }
+h2.section-title{ margin-top: 56px; font-size: 26px; }
+.muted{ color: var(--muted); }
+.eyebrow{ font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--red); }
+.no-margin-top{ margin-top: 0 !important; }
+.hidden{ display: none !important; }
+.badge{ display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--border); padding: 6px 12px; border-radius: var(--radius-pill); font-size: 13px; }
+.dot{ width: 8px; height: 8px; background: var(--red); border-radius: 50%; display: inline-block; }
+.tags{ display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span{ border: 1px solid var(--border); padding: 6px 12px; border-radius: var(--radius-pill); font-size: 13px; }
+.page{ display: none; max-width: var(--page-width); margin: auto; padding: 40px 32px 80px; }
+.page.active{ display: block; animation: pageIn .35s ease both; }
+@keyframes pageIn{ from{ opacity: 0; transform: translateY(8px); } to{ opacity: 1; transform: translateY(0); } }
+
+/* ---------- 2. ปุ่ม ---------- */
+.btn-red{ background: var(--red); color: #fff; border: none; padding: 13px 24px; border-radius: 12px; cursor: pointer; font-weight: 700; }
+.btn-red:hover{ background: var(--red-dark); transform: translateY(-1px); }
+.btn-red.small{ padding: 9px 16px; }
+.btn-white{ background: var(--white); border: 1px solid var(--ink); padding: 13px 24px; border-radius: 12px; cursor: pointer; font-weight: 700; }
+.btn-red.full, .btn-white.full{ width: 100%; }
+
+/* ---------- 3. Navbar ---------- */
+.navbar{ position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.82); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid #eee; transition: box-shadow .3s ease, background .3s ease; animation: navIn .6s ease both; }
+.navbar.scrolled{ background: rgba(255,255,255,.92); box-shadow: 0 8px 30px rgba(0,0,0,.07); }
+@keyframes navIn{ from{ transform: translateY(-100%); opacity: 0; } to{ transform: translateY(0); opacity: 1; } }
+.nav-inner{ max-width: var(--nav-width); margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 12px 32px; }
+.logo{ background: none; border: none; cursor: pointer; font-family: inherit; font-size: 24px; font-weight: 900; letter-spacing: 1px; line-height: 1; display: flex; align-items: baseline; padding: 4px 0; color: var(--ink); justify-self: start; white-space: nowrap; }
+.logo span{ color: var(--red); display: inline-block; animation: dotPulse 2s infinite; }
+.logo small{ font-size: 9px; letter-spacing: 2.5px; color: var(--muted-2); font-weight: 800; margin-left: 8px; }
+.logo:hover{ opacity: .85; }
+@keyframes dotPulse{ 0%,100%{ transform: scale(1); opacity: 1; } 50%{ transform: scale(1.5); opacity: .6; } }
+#mainNav{ position: relative; display: flex; gap: 2px; background: var(--bg-gray); padding: 4px; border-radius: var(--radius-pill); justify-self: center; border: 1px solid #eee; }
+.nav-btn{ background: none; border: none; padding: 9px 16px; cursor: pointer; font-family: inherit; font-size: 15px; border-radius: var(--radius-pill); position: relative; z-index: 1; transition: color .25s ease; white-space: nowrap; color: #444; }
+.nav-btn:hover{ color: var(--red); }
+.nav-btn.active{ color: var(--red); font-weight: 800; }
+#navIndicator{ position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; background: #fff; border-radius: var(--radius-pill); box-shadow: 0 2px 12px rgba(0,0,0,.08), inset 0 0 0 1px #eee; transition: left .35s cubic-bezier(.4,0,.2,1), width .35s cubic-bezier(.4,0,.2,1); pointer-events: none; }
+.nav-actions{ display: flex; align-items: center; gap: 10px; justify-self: end; }
+.nav-status{ display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 700; color: var(--red-dark); background: var(--red-soft); padding: 7px 12px; border-radius: var(--radius-pill); white-space: nowrap; }
+.nav-status .dot{ width: 8px; height: 8px; background: var(--red); border-radius: 50%; display: inline-block; animation: dotPulse 1.8s infinite; }
+.nav-cta{ border-radius: var(--radius-pill) !important; padding: 10px 18px !important; display: inline-flex; gap: 6px; align-items: center; box-shadow: 0 4px 14px rgba(230,0,35,.25); transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+.nav-cta:hover{ transform: translateY(-1px); box-shadow: 0 6px 18px rgba(230,0,35,.32); }
+.hamburger{ display: none; width: 42px; height: 42px; border: 1px solid #eee; background: #fff; border-radius: 12px; cursor: pointer; flex-direction: column; gap: 5px; align-items: center; justify-content: center; flex-shrink: 0; }
+.hamburger span{ width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .3s ease, opacity .3s ease; display: block; }
+.navbar.open .hamburger span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+.navbar.open .hamburger span:nth-child(2){ opacity: 0; }
+.navbar.open .hamburger span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu{ display: none; position: absolute; top: calc(100% + 8px); left: 12px; right: 12px; background: #fff; border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,.12); padding: 12px 12px 14px; flex-direction: column; gap: 6px; z-index: 60; }
+.navbar.open .mobile-menu{ display: flex; animation: pageIn .25s ease both; }
+.mobile-nav-btn{ display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px; color: var(--ink); }
+.mobile-nav-btn:hover{ background: var(--bg-soft); }
+.mobile-nav-btn.active{ background: var(--red-soft); color: var(--red); }
+.mobile-nav-btn > span:nth-child(2){ display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.mobile-nav-btn b{ font-size: 15px; line-height: 1.2; }
+.mobile-nav-btn small{ font-size: 12px; color: #888; font-weight: 400; }
+.mobile-nav-btn.active small{ color: var(--red); opacity: .8; }
+.mobile-nav-btn i{ font-style: normal; font-size: 16px; opacity: .6; }
+.m-icon{ width: 40px; height: 40px; background: #F5F5F5; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.mobile-nav-btn.active .m-icon{ background: #fff; }
+.mobile-menu-foot{ display: flex; flex-direction: column; gap: 12px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--border-2); }
+.mobile-menu-foot .nav-status{ justify-content: center; }
+
+/* ---------- 4. Home — Hero / Stats / Services ---------- */
+.hero{ display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; }
+.hero-img img{ border-radius: var(--radius); border: 1px solid var(--border); }
+
+/* ---------- 4.1 Hero Flip — พลิกการ์ดภาพปก ---------- */
+/* หน้า: สไลด์รูป / หลัง: ข้อมูลจ้างงาน + ปุ่ม — นุ่มๆ 0.8s */
+/* ขนาดเท่าเดิม: ไม่ล็อก aspect-ratio ให้ความสูงตามรูปหน้าอย่างเดียว */
+.hero-img.hero-flip{
+  perspective: 1200px;
+  cursor: pointer;
+  outline: none;
+}
+.hero-img.hero-flip:focus-visible{ outline: 2px solid var(--red); outline-offset: 4px; border-radius: var(--radius); }
+.hero-flip-inner{
+  position: relative; width: 100%;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+  will-change: transform;
+}
+.hero-flip-front{
+  position: relative;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.hero-flip-back{
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.hero-flip-front img{
+  width: 100%; height: auto; display: block;
+  border-radius: var(--radius); border: 1px solid var(--border);
+}
+/* ---------- 4.2 Hero Slideshow — เฟดนุ่มๆ วนรูปเรื่อยๆ ---------- */
+.hero-slides{ position: relative; width: 100%; }
+.hero-slides .hero-slide{
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0;
+  transition: opacity .8s ease;
+  border-radius: var(--radius); border: 1px solid var(--border);
+  display: block;
+}
+.hero-slides .hero-slide:first-child{
+  position: relative; height: auto;
+}
+.hero-slides .hero-slide.active{ opacity: 1; }
+.hero-flip-hint{
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: rgba(0,0,0,.62); color: #fff;
+  padding: 7px 13px; border-radius: var(--radius-pill);
+  font-size: 12px; font-weight: 700; white-space: nowrap;
+  pointer-events: none;
+}
+.hint-touch{ display: none; }
+.hero-flip-back{
+  transform: rotateY(180deg);
+  background: #111; color: #fff;
+  padding: 26px;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  overflow-y: auto;
+}
+.hero-flip-back .eyebrow{ color: #FF8A8A; }
+.hero-flip-back h3{ margin: 0; font-size: 26px; line-height: 1.15; }
+.hero-flip-back p{ margin: 0; color: #D9D9D9; font-size: 14px; line-height: 1.6; }
+.hero-flip-back ul{ list-style: none; padding: 0; margin: 6px 0 4px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #EDEDED; }
+.hero-flip-back .hero-flip-btns{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.hero-flip-back .hero-flip-btns .btn-white{ background: #fff; color: #111; border-color: #fff; }
+.hero-flip-back-hint{ margin-top: 8px; font-size: 12px; color: #999; }
+.hero-flip-mini{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 4px; }
+.hero-flip-mini img{ width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 8px; display: block; }
+/* คอม: hover / โฟกัส = พลิก */
+@media (hover: hover) and (pointer: fine){
+  .hero-img.hero-flip:hover .hero-flip-inner,
+  .hero-img.hero-flip:focus-visible .hero-flip-inner{ transform: rotateY(180deg); }
+}
+/* มือถือ: แตะ = พลิก (JS ใส่ class is-flipped) */
+.hero-img.hero-flip.is-flipped .hero-flip-inner{ transform: rotateY(180deg); }
+@media (hover: none){
+  .hint-hover{ display: none; }
+  .hint-touch{ display: inline-block; }
+}
+@media (max-width: 768px){
+  .hero-flip-back{ padding: 20px; }
+  .hero-flip-back h3{ font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-flip-inner{ transition: none !important; }
+  .hero-slides .hero-slide{ transition: none !important; }
+}
+.hero-btns{ display: flex; gap: 12px; margin: 20px 0; flex-wrap: wrap; }
+.stats{ display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 48px 0; }
+.stats div{ padding: 24px; text-align: center; display: flex; flex-direction: column; }
+.stats strong{ font-size: 28px; }
+.stats span{ color: var(--muted); font-size: 14px; }
+.grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cards-4{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card{ border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; background: #fff; }
+.card.hot{ border-color: var(--red); position: relative; }
+.hot-tag{ position: absolute; top: -11px; left: 16px; background: var(--red); color: #fff; font-size: 12px; padding: 3px 10px; border-radius: var(--radius-pill); }
+.cta{ margin-top: 56px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; }
+
+/* ---------- 5. Featured — ผลงานเด่น + Animation ---------- */
+/* อยากเปลี่ยนความเร็ว: แก้ใน script.js → CONFIG.featuredInterval */
+/* อยากปิดแอนิเมชันรูปซูม: ลบ animation: kenburns ออก */
+.featured-head{ display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 56px; }
+.featured-head .section-title{ margin: 6px 0; }
+.featured-head p{ margin: 0; }
+.featured-spark{ color: var(--red); display: inline-block; animation: sparkSpin 3s ease-in-out infinite; }
+@keyframes sparkSpin{ 0%,100%{ transform: scale(1) rotate(0deg); } 50%{ transform: scale(1.35) rotate(20deg); } }
+.featured-all{ border-radius: var(--radius-pill); white-space: nowrap; }
+.featured-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; perspective: 900px; }
+.featured-card{ margin: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: #fff; cursor: pointer; position: relative; transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .3s ease; will-change: transform; }
+.featured-card:hover, .featured-card:focus-visible{ transform: translateY(-8px) scale(1.015); box-shadow: var(--shadow-lg); border-color: #FFC9C9; outline: none; }
+.featured-card.spotlight{ border-color: var(--red); box-shadow: 0 18px 36px rgba(230,0,35,.18); transform: translateY(-6px); }
+.featured-card.spotlight .featured-badge{ background: var(--red); color: #fff; }
+.featured-img{ position: relative; overflow: hidden; aspect-ratio: 1/1; }
+.featured-img img{ width: 100%; height: 100%; object-fit: cover; display: block; border: none; border-radius: 0; animation: kenburns 9s ease-in-out infinite alternate; }
+.featured-card:nth-child(2) .featured-img img{ animation-delay: -3s; }
+.featured-card:nth-child(3) .featured-img img{ animation-delay: -6s; }
+@keyframes kenburns{ from{ transform: scale(1) translate(0,0); } to{ transform: scale(1.12) translate(-1.5%, -1.5%); } }
+.featured-card:hover .featured-img img{ animation-play-state: paused; transform: scale(1.1); }
+.featured-img::after{ content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.35), transparent 45%); opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.featured-card:hover .featured-img::after, .featured-card.spotlight .featured-img::after{ opacity: 1; }
+.featured-badge{ position: absolute; top: 12px; left: 12px; z-index: 2; background: rgba(255,255,255,.94); border-radius: var(--radius-pill); padding: 5px 11px; font-size: 12px; font-weight: 800; transition: background .3s, color .3s; }
+.featured-num{ position: absolute; right: 12px; bottom: 10px; z-index: 2; color: rgba(255,255,255,.95); font-size: 28px; font-weight: 900; line-height: 1; text-shadow: 0 2px 10px rgba(0,0,0,.4); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.featured-card:hover .featured-num, .featured-card.spotlight .featured-num{ opacity: 1; transform: translateY(0); }
+.featured-shine{ position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); z-index: 2; pointer-events: none; }
+.featured-card:hover .featured-shine{ animation: shineSweep .9s ease; }
+@keyframes shineSweep{ to{ left: 130%; } }
+.featured-card figcaption{ display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; }
+.featured-card figcaption div{ display: flex; flex-direction: column; }
+.featured-card figcaption b{ font-size: 15px; transition: color .25s; }
+.featured-card:hover figcaption b{ color: var(--red); }
+.featured-card figcaption span{ font-size: 13px; color: var(--muted); }
+.featured-card figcaption i{ font-style: normal; font-size: 18px; transition: transform .3s ease; }
+.featured-card:hover figcaption i{ transform: translateX(5px); color: var(--red); }
+.featured-dots{ display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.f-dot{ width: 8px; height: 8px; border: none; border-radius: var(--radius-pill); background: var(--border); cursor: pointer; padding: 0; transition: width .35s ease, background .3s ease; }
+.f-dot.active{ width: 26px; background: var(--red); }
+.reveal{ opacity: 0; transform: translateY(28px) scale(.98); }
+.reveal.visible{ opacity: 1; transform: translateY(0) scale(1); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.8,.2,1); }
+.reveal.visible:nth-child(2){ transition-delay: .12s; }
+.reveal.visible:nth-child(3){ transition-delay: .24s; }
+@media (prefers-reduced-motion: reduce){
+  .featured-img img, .featured-spark{ animation: none !important; }
+  .reveal{ opacity: 1; transform: none; }
+}
+
+/* ---------- 6. Works ---------- */
+.works-head{ display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.works-head h1{ margin: 6px 0 8px; }
+.works-count{ text-align: center; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 20px; display: flex; flex-direction: column; background: var(--bg-soft); flex-shrink: 0; }
+.works-count strong{ font-size: 28px; line-height: 1; }
+.works-count span{ font-size: 13px; color: var(--muted); }
+.filters{ display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.filter-btn{ background: #fff; border: 1px solid var(--border); padding: 8px 16px; border-radius: var(--radius-pill); cursor: pointer; }
+.filter-btn.active{ background: var(--ink); color: #fff; border-color: var(--ink); }
+.filters-new{ background: #f5f5f5; padding: 6px; border-radius: var(--radius-pill); width: fit-content; max-width: 100%; }
+.filters-new .filter-btn{ border: none; background: transparent; }
+.filters-new .filter-btn.active{ background: var(--ink); color: #fff; }
+.works-grid{ margin-top: 8px; display: block; columns: 4; column-gap: 16px; }
+.work-card{ margin: 0 0 16px; break-inside: avoid; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #fff; transition: transform .3s ease, box-shadow .3s ease; }
+.work-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow); }
+.work-img{ position: relative; overflow: hidden; }
+.work-img img{ width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; display: block; transition: transform .5s ease; border: none; border-radius: 0; }
+.work-card:hover .work-img img{ transform: scale(1.05); }
+.work-badge{ position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,.92); border-radius: var(--radius-pill); padding: 4px 10px; font-size: 12px; font-weight: 700; }
+.work-card figcaption{ display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; margin: 0; }
+.work-card figcaption div{ display: flex; flex-direction: column; }
+.work-card figcaption b{ font-size: 15px; }
+.work-card figcaption span{ font-size: 13px; color: var(--muted); }
+.work-card figcaption i{ font-style: normal; font-size: 18px; }
+.works-cta{ margin-top: 32px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.works-cta p{ margin: 0; font-weight: 700; }
+
+/* ---------- 6.1 Works — แอนิเมชันแบบนุ่มๆ เรียบๆ (1 + 2) ---------- */
+/* 1. เข้าหน้า: การ์ดค่อยๆ ลอยขึ้นทีละใบ ใช้ backwards เพื่อไม่ให้ทับ hover หลังจบ */
+/* 2. กดฟิลเตอร์: เฟดออกก่อน แล้วค่อยเฟดเข้า ไม่ตัดวูบ */
+#page-works.active .work-card{
+  animation: worksIn .55s cubic-bezier(.2,.8,.2,1) backwards;
+}
+#page-works.active .work-card:nth-child(2){ animation-delay: .08s; }
+#page-works.active .work-card:nth-child(3){ animation-delay: .16s; }
+#page-works.active .work-card:nth-child(4){ animation-delay: .24s; }
+#page-works.active .work-card:nth-child(5){ animation-delay: .32s; }
+#page-works.active .work-card:nth-child(6){ animation-delay: .40s; }
+
+@keyframes worksIn{
+  from{ opacity: 0; transform: translateY(20px) scale(.97); }
+  to{ opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ตอนกดฟิลเตอร์ — เฟดออก */
+#page-works.active .work-card.is-hiding{
+  animation: none;
+  opacity: 0;
+  transform: scale(.96) translateY(4px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+/* ตอนกดฟิลเตอร์ — เฟดเข้า (specificity สูงกว่าตัวเข้าหน้า เพื่อให้เล่นทับได้) */
+#page-works.active .work-card.is-showing{
+  animation: worksIn .45s cubic-bezier(.2,.8,.2,1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce){
+  #page-works.active .work-card,
+  #page-works.active .work-card.is-showing{
+    animation: none !important;
+  }
+  #page-works.active .work-card.is-hiding{
+    transition: none !important;
+  }
+}
+
+/* ---------- 7. Profile ---------- */
+.profile-layout{ display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
+.profile-card{ border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px 24px; text-align: center; position: sticky; top: 90px; background: #fff; }
+.avatar{ width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 1px solid var(--border); }
+.avatar-large{ width: 140px; height: 140px; margin: 0 auto; }
+.profile-card h1{ font-size: 32px; margin: 16px 0 4px; }
+.profile-card .role{ margin: 0; }
+.role{ color: var(--red); font-weight: 700; }
+.profile-bio{ color: var(--muted); font-size: 14px; }
+.socials{ display: flex; gap: 8px; flex-wrap: wrap; }
+.socials-links{ justify-content: center; }
+.socials-links a{ border: 1px solid var(--border); padding: 6px 12px; border-radius: var(--radius-pill); font-size: 13px; color: var(--ink); text-decoration: none; display: inline-block; }
+.socials-links a:hover{ border-color: var(--red); color: var(--red); }
+.profile-meta{ display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); margin-top: 20px; padding-top: 16px; }
+.profile-meta div{ display: flex; flex-direction: column; }
+.profile-meta strong{ font-size: 18px; }
+.profile-meta span{ font-size: 12px; color: var(--muted); }
+.profile-main{ display: flex; flex-direction: column; gap: 24px; }
+.profile-block{ border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; background: #fff; }
+.profile-block .section-title{ margin-top: 0; }
+.skill{ display: grid; grid-template-columns: 160px 1fr 50px; gap: 12px; align-items: center; margin: 12px 0; }
+.bar{ height: 8px; background: #f0f0f0; border-radius: var(--radius-pill); overflow: hidden; }
+.bar i{ display: block; height: 100%; background: var(--red); }
+.timeline{ list-style: none; padding: 0; border-left: 2px solid var(--border); margin-left: 8px; }
+.timeline li{ padding: 12px 0 12px 20px; }
+.timeline-new{ border-left: none; margin: 0; }
+.timeline-new li{ display: flex; gap: 14px; padding: 0 0 20px 0; position: relative; }
+.timeline-new li:last-child{ padding-bottom: 0; }
+.timeline-dot{ width: 12px; height: 12px; background: var(--red); border-radius: 50%; flex-shrink: 0; margin-top: 6px; box-shadow: 0 0 0 4px var(--red-soft); }
+.timeline-new b{ font-size: 15px; }
+.timeline-new p{ margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- 8. Lightbox ---------- */
+.lightbox{ position: fixed; inset: 0; background: rgba(0,0,0,.9); display: flex; align-items: center; justify-content: center; flex-direction: column; z-index: 50; }
+.lightbox img{ max-width: 85%; max-height: 75vh; border-radius: 12px; }
+.lightbox p{ color: #fff; }
+.lightbox button{ position: absolute; background: #fff; border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 20px; }
+#closeLightbox{ top: 20px; right: 20px; }
+#prevImg{ left: 20px; top: 50%; }
+#nextImg{ right: 20px; top: 50%; }
+
+/* ---------- 9. Responsive ---------- */
+@media (max-width: 1100px){
+  .works-grid{ columns: 3; }
+}
+@media (max-width: 900px){
+  .page{ padding: 32px 16px 60px; }
+  #mainNav{ display: none; }
+  .hamburger{ display: flex; }
+  .nav-inner{ display: flex; justify-content: space-between; padding: 12px 16px; }
+  .nav-cta{ display: none; }
+  .logo small{ display: none; }
+  .profile-layout{ grid-template-columns: 1fr; }
+  .profile-card{ position: static; }
+  .works-head, .works-cta{ flex-direction: column; align-items: flex-start; }
+  .works-cta .btn-red{ width: 100%; }
+}
+@media (max-width: 768px){
+  h1{ font-size: 32px; }
+  .hero, .grid, .cards-4{ grid-template-columns: 1fr; }
+  .works-grid{ columns: 2; }
+  .featured-grid{ grid-template-columns: 1fr; }
+  .featured-head{ flex-direction: column; align-items: flex-start; }
+  .featured-all{ width: 100%; text-align: center; }
+  .profile-top{ flex-direction: column; text-align: center; }
+  .skill{ grid-template-columns: 1fr 1fr; }
+  .stats{ grid-template-columns: 1fr; }
+}
+@media (max-width: 600px){
+  .works-count{ display: none; }
+}
+@media (max-width: 560px){
+  .logo{ font-size: 21px; }
+  .works-grid{ columns: 1; }
+}
